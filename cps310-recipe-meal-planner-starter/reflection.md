@@ -56,8 +56,8 @@ The main challenge was not completing the Docker setup on my computer. I learned
 I created a GitHub Actions workflow in .github/workflows/ci.yml intended to run the Python tests automatically when code is pushed or a pull request is opened. The workflow was designed to check out the repository, set up Python 3.12, install dependencies, and run pytest.
 
 ## CI Challenge
+My GitHub Actions workflow initially failed because of YAML formatting issues and an incorrect working directory. I reviewed the error messages and corrected the workflow by setting the working directory to the project folder, where the requirements.txt file is located. After committing and pushing the correction, I reran the workflow. The latest run completed successfully, and the Python tests passed.
 
-My GitHub Actions workflow did not pass. GitHub reported errors in the YAML workflow file, including problems with the workflow structure and indentation. I learned that YAML formatting is important because GitHub Actions cannot run a workflow if the file is not valid. I would correct the indentation and structure, push the corrected file, and rerun the workflow until it passes.
 
 ## AI Suggestion I Accepted
 
@@ -73,7 +73,7 @@ I reviewed the project for security and privacy risks. I checked that config.jso
 
 
 ## Handoff and Self-Assessment
-s
+
 The README explains the purpose of the Recipe & Meal Planner, its features, setup instructions, how to run the application, and how to run the tests. I also documented the development progress.
 
 I am proud that I expanded the application, added tests, and used GitHub Issues, branches, commits, and pull requests to organize my work. I also learned that testing, Docker, and continuous integration are important parts of developing reliable software. My main unfinished areas are successful Docker execution and a passing GitHub Actions workflow. If I had more time, I would complete those steps, improve edge-case testing, and verify the final application from a clean setup.
