@@ -1,132 +1,78 @@
-CPS 310 Final Project — Checkpoint 1 Reflection
+CPS 310 Final Project — Recipe & Meal Planner Reflection
 
-1\. Three Selected Features
+## Project Summary
 
+My project is a Recipe & Meal Planner application built with Python. It allows users to search for recipes, organize meals, and generate a grocery list.
 
+The three selected features were recipe search and category filtering, ingredient-based recipe searching, and weekly meal planning. I also worked on generating a grocery list from the meal plan.
 
-The three selected features for my Recipe \& Meal Planner project are:
+## Most Difficult Feature
 
+Weekly meal planning was one of the most challenging features because it required organizing recipes by specific days and updating the meal plan correctly. I had to make sure the application stored the selected day and recipe name properly.
 
-
-Recipe search and category filtering.
-
-Ingredient-based recipe searching.
-
-Weekly meal planning.
-
-
-
-I selected these features because they make it easier for users to find recipes and organize their meals.
-
-
-
-2\. Most Difficult Feature
-
-
-
-Weekly meal planning has been one of the more challenging features because it involves organizing recipes by specific days and updating the meal plan correctly.
-
-
-
-3\. GitHub Issues
-
-
+## GitHub Issues
 
 I created three GitHub Issues to organize my planned work:
 
-
-
 Issue #1: Implement recipe search and category filtering.
-
 Issue #2: Add and expand tests for recipe management.
-
 Issue #3: Implement weekly meal planning.
+Using Issues helped me divide the project into smaller tasks and keep track of my progress.
 
-4\. Git Branches and Pull Requests
+## Git Branches and Pull Requests
 
+I used feature branches to organize my development work, including feature-meal-planning. I pushed changes to GitHub and used pull requests to contribute changes to the project. My ingredient-search work was also merged into the project.
 
+## Meaningful Commit
 
-I used feature branches to organize my development work, including feature-meal-planning.
+One meaningful commit was 6f4aa9f - Add meal planning and ingredient search tests.
 
+This commit added tests for ingredient searching and meal planning, helping verify that the new functionality worked as expected.
 
+## Tests Added
 
-I pushed my work to GitHub and used pull requests to contribute changes to the project. My ingredient search work was also merged into the project.
+I expanded the test suite to cover ingredient-based recipe searching, case-insensitive ingredient searching, and adding meals to different days. I also added a grocery-list test.
 
+The test suite passed with 12 tests passing when I ran python -m pytest -v.
 
+## Testing Mistake or Curveball
 
-5\. Meaningful Commit
+One challenge was making sure the new functions and tests used the correct arguments and data structures. I learned that a test can fail when the function call does not match the function definition, even if the general idea of the feature is correct. I used the test output to identify and correct problems.
 
+## Regression Testing
 
+I reran the existing tests after adding new functionality. This helped check that the original recipe features continued to work while I added ingredient searching and meal-planning features. The final test run I completed showed 12 passing tests.
 
-One meaningful commit was:
+## Docker
 
+I did not complete the Docker installation and container execution during this project. To complete this step, I would install Docker Desktop, make sure it is running, and use the project’s Dockerfile to build an image with docker build -t recipe-meal-planner .. I would then run the application with docker run -it --rm recipe-meal-planner.
 
+## Docker Challenge
 
-6f4aa9f - Add meal planning and ingredient search tests
+The main challenge was not completing the Docker setup on my computer. I learned that Docker is useful because it packages an application and its dependencies so another developer can run it in a consistent environment. I would verify the Dockerfile and test the container before considering this requirement complete.
 
+## Continuous Integration
 
+I created a GitHub Actions workflow in .github/workflows/ci.yml intended to run the Python tests automatically when code is pushed or a pull request is opened. The workflow was designed to check out the repository, set up Python 3.12, install dependencies, and run pytest.
 
-This commit added tests for ingredient searching and meal planning.
+## CI Challenge
 
+My GitHub Actions workflow did not pass. GitHub reported errors in the YAML workflow file, including problems with the workflow structure and indentation. I learned that YAML formatting is important because GitHub Actions cannot run a workflow if the file is not valid. I would correct the indentation and structure, push the corrected file, and rerun the workflow until it passes.
 
+## AI Suggestion I Accepted
 
-6\. Tests Added
+I used AI assistance to help understand Python errors, organize functions, and develop tests. I reviewed the suggested code and ran the application and pytest to check whether the changes worked. I did not rely only on the suggested code; I used the test results to verify it.
 
+## AI Suggestion I Changed or Rejected
 
+Some suggested steps did not match my actual project setup or the requirements I needed to complete. I learned to check the assignment instructions and existing code before applying a suggestion. I also corrected code when errors appeared instead of assuming the first suggestion was correct.
 
-I added tests covering:
+## Security and Privacy
 
+I considered the importance of keeping private information and credentials out of the repository. I used a .gitignore file for files such as the virtual environment and Python cache files. Before final submission, I would also verify that .env files and any credentials are excluded and that configuration files do not contain private information.
 
+## Handoff and Self-Assessment
 
-Searching recipes by ingredient.
+The README explains the purpose of the Recipe & Meal Planner, its features, setup instructions, how to run the application, and how to run the tests. I also documented the development progress.
 
-Case-insensitive ingredient searching.
-
-Adding a meal to a meal plan.
-
-Adding meals to different days.
-
-
-
-All 11 tests currently pass using py -m pytest -v.
-
-
-
-7\. Testing Mistake or Bug
-
-
-
-I tested ingredient searching with uppercase and lowercase search terms to verify that searching was case-insensitive. Both tests passed.
-
-
-
-8\. Code Improvements
-
-
-
-I would improve input validation and error handling, especially for missing ingredient information and invalid meal-plan entries.
-
-
-
-9\. Remaining Work
-
-
-
-My remaining work includes:
-
-
-
-Continuing to develop weekly meal planning.
-
-Improving the application's functionality.
-
-Adding more automated tests.
-
-Improving error handling and the user experience.
-
-Keeping the README updated.
-
-
-
-This checkpoint helped me practice Git branches, commits, pull requests, GitHub Issues, and automated testing while making progress on my final project.
-
+I am proud that I expanded the application, added tests, and used GitHub Issues, branches, commits, and pull requests to organize my work. I also learned that testing, Docker, and continuous integration are important parts of developing reliable software. My main unfinished areas are successful Docker execution and a passing GitHub Actions workflow. If I had more time, I would complete those steps, improve edge-case testing, and verify the final application from a clean setup.
