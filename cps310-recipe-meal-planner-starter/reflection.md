@@ -69,10 +69,11 @@ Some suggested steps did not match my actual project setup or the requirements I
 
 ## Security and Privacy
 
-I considered the importance of keeping private information and credentials out of the repository. I used a .gitignore file for files such as the virtual environment and Python cache files. Before final submission, I would also verify that .env files and any credentials are excluded and that configuration files do not contain private information.
+I reviewed the project for security and privacy risks. I checked that config.json contains only application settings and no passwords or API keys. I updated .gitignore to exclude .env, .venv, Python cache folders, and compiled Python files. I also checked the application code for obvious hardcoded credentials. These steps help prevent private information and unnecessary files from being committed to GitHub.
+
 
 ## Handoff and Self-Assessment
-
+s
 The README explains the purpose of the Recipe & Meal Planner, its features, setup instructions, how to run the application, and how to run the tests. I also documented the development progress.
 
 I am proud that I expanded the application, added tests, and used GitHub Issues, branches, commits, and pull requests to organize my work. I also learned that testing, Docker, and continuous integration are important parts of developing reliable software. My main unfinished areas are successful Docker execution and a passing GitHub Actions workflow. If I had more time, I would complete those steps, improve edge-case testing, and verify the final application from a clean setup.

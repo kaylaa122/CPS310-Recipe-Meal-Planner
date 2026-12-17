@@ -92,7 +92,7 @@ def main():
            meal_plan = add_meal_to_plan(meal_plan, day, recipe_name)
            print("Meal added to meal plan!")
         elif choice == "7":
-           grocery_list = generate_grocery_list(meal_plan)
+           grocery_list = generate_grocery_list(meal_plan, recipes)
            print("\nGrocery List:")
            for item in grocery_list:
              print(f"- {item}")
