@@ -1,8 +1,14 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name
-
-
+from recipe_utils import (
+    filter_by_category,
+    load_config,
+    load_recipes,
+    search_by_name,
+    search_by_ingredient,
+    add_meal_to_plan,
+    generate_grocery_list,
+) 
 def display_recipe(recipe):
     """Display one recipe in a readable format."""
     print(f"\n{recipe['name']}")
@@ -51,6 +57,7 @@ def main():
     """Run the starter Recipe & Meal Planner."""
     config = load_config("config.json")
     recipes = load_recipes(config["recipe_file"])
+    meal_plan = {} 
 
     while True:
         print(f"\n{config['app_title']}")
@@ -59,7 +66,10 @@ def main():
         print("2. Search recipes by name")
         print("3. Filter recipes by category")
         print("4. View recipe details")
-        print("5. Exit")
+        print("5. Search recipes by ingredient")
+        print("6. Add meals to meal plan")
+        print("7. Generate grocery list")
+        print("8. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -74,10 +84,23 @@ def main():
         elif choice == "4":
             choose_recipe(recipes)
         elif choice == "5":
+            term = input("Enter ingredient: ").strip()
+            list_recipes(search_by_ingredient(recipes, term))
+        elif choice == "6":
+           day = input("Enter day: ").strip()
+           recipe_name = input("Enter recipe name: ").strip()
+           meal_plan = add_meal_to_plan(meal_plan, day, recipe_name)
+           print("Meal added to meal plan!")
+        elif choice == "7":
+           grocery_list = generate_grocery_list(meal_plan)
+           print("\nGrocery List:")
+           for item in grocery_list:
+             print(f"- {item}")
+        elif choice == "8":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-5.")
+            print("Invalid option. Please choose 1-8.")
 
 
 if __name__ == "__main__":

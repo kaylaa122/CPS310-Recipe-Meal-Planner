@@ -2,7 +2,7 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, add_meal_to_plan
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, add_meal_to_plan,generate_grocery_list
 def test_search_by_name_finds_partial_match():
     recipes = [
         {"name": "Chicken Alfredo", "category": "Dinner"},
@@ -126,3 +126,29 @@ def test_add_meals_to_different_days():
         "Monday": "Chicken Alfredo",
         "Tuesday": "Taco Salad",
     }
+
+def test_generate_grocery_list():
+    meal_plan = {"Monday": "Chicken Alfredo"}
+
+    recipes = [
+        {
+            "name": "Chicken Alfredo",
+            "ingredients": [
+                {
+                    "name": "Chicken",
+                    "quantity": 2,
+                    "unit": "cups"
+                }
+            ]
+        }
+    ]
+
+    result = generate_grocery_list(meal_plan, recipes)
+
+    assert result == [
+        {
+            "name": "Chicken",
+            "quantity": 2,
+            "unit": "cups"
+        }
+    ]
