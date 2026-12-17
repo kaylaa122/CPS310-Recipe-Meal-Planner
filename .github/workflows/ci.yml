@@ -1,7 +1,5 @@
 name: Python Tests
-'on':
-  push:
-  pull_request:
+on: [push, pull_request]
 
 jobs:
   test:
@@ -23,8 +21,3 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -v
-
-
-
-       name: Run tests
-       run: python -m pytest -v 
